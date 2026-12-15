@@ -109,6 +109,7 @@ municipio-meteo-service/
 │       ├── __init__.py
 │       └── municipio_meteo_repository.py
 ├── requirements.txt
+├── Dockerfile
 └── README.md
 ```
 
@@ -168,6 +169,37 @@ curl http://localhost:8003/granada/meteo
 ```
 
 Documentación interactiva:
+
+```text
+http://localhost:8003/docs
+```
+
+## Docker
+
+Requisito: tener Docker instalado.
+
+Construir la imagen desde el directorio `municipio-meteo-service`:
+
+```bash
+docker build -t municipio-meteo-service .
+```
+
+Ejecutar el contenedor:
+
+```bash
+docker run --rm -p 8003:8003 municipio-meteo-service
+```
+
+Comprobar:
+
+```bash
+curl http://localhost:8003/granada/meteo
+```
+
+La clave de AEMET se toma de `app/config.py`, por lo que la imagen incluye la
+configuración existente en el momento de construirla.
+
+La documentación interactiva queda disponible en:
 
 ```text
 http://localhost:8003/docs

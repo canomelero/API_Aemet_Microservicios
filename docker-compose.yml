@@ -1,0 +1,29 @@
+services:
+  municipio-service:
+    build: ./services/municipio-service
+    ports:
+      - "8001:8001"
+
+  municipio-geo-service:
+    build: ./services/municipio-geo-service
+    ports:
+      - "8002:8002"
+
+  municipio-meteo-service:
+    build: ./services/municipio-meteo-service
+    ports:
+      - "8003:8003"
+
+  municipio-demo-service:
+    build: ./services/municipio-demo-service
+    ports:
+      - "8004:8004"
+
+  municipio-orquestador-service:
+    build: ./services/municipio-orquestador-service
+    ports:
+      - "8005:8005"
+    environment:
+      SERVICIOS_GEO_BASE_URL: http://municipio-geo-service:8002
+      SERVICIOS_METEO_BASE_URL: http://municipio-meteo-service:8003
+      SERVICIOS_DEMO_BASE_URL: http://municipio-demo-service:8004

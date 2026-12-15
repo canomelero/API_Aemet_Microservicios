@@ -39,6 +39,7 @@ Los valores se han tomado de Wikipedia, artículo [Granada](https://es.wikipedia
 ```text
 municipio-demo-service/
 ├── pom.xml
+├── Dockerfile
 ├── .gitignore
 ├── README.md
 └── src/
@@ -96,6 +97,28 @@ mvn spring-boot:run
 ```
 
 Comprobación:
+
+```bash
+curl http://localhost:8004/granada/demo
+```
+
+## Docker
+
+Requisito: tener Docker instalado.
+
+Construir la imagen desde el directorio `municipio-demo-service`:
+
+```bash
+docker build -t municipio-demo-service .
+```
+
+Ejecutar el contenedor:
+
+```bash
+docker run --rm -p 8004:8004 municipio-demo-service
+```
+
+Comprobar:
 
 ```bash
 curl http://localhost:8004/granada/demo

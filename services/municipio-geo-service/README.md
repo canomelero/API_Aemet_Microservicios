@@ -93,6 +93,7 @@ municipio-geo-service/
 │       ├── __init__.py
 │       └── municipio_geo_repository.py
 ├── requirements.txt
+├── Dockerfile
 └── README.md
 ```
 
@@ -145,10 +146,41 @@ uvicorn app.main:app --reload --port 8002
 Comprobación:
 
 ```bash
-curl http://localhost:8002/<municipio>/geo
+curl http://localhost:8002/granada/geo
 ```
 
 Documentación interactiva:
+
+```text
+http://localhost:8002/docs
+```
+
+## Docker
+
+Requisito: tener Docker instalado.
+
+Construir la imagen desde el directorio `municipio-geo-service`:
+
+```bash
+docker build -t municipio-geo-service .
+```
+
+Ejecutar el contenedor:
+
+```bash
+docker run --rm -p 8002:8002 municipio-geo-service
+```
+
+Comprobar:
+
+```bash
+curl http://localhost:8002/granada/geo
+```
+
+La clave de AEMET se toma de `app/config.py`, por lo que la imagen incluye la
+configuración existente en el momento de construirla.
+
+La documentación interactiva queda disponible en:
 
 ```text
 http://localhost:8002/docs

@@ -46,6 +46,7 @@ municipio-service/
 │   └── data/
 │       └── municipio_18087.json
 ├── requirements.txt
+├── Dockerfile
 └── README.md
 ```
 
@@ -94,10 +95,38 @@ uvicorn app.main:app --reload --port 8001
 Comprobación:
 
 ```bash
-curl http://localhost:8001/<municipio>
+curl http://localhost:8001/granada
 ```
 
 Documentación interactiva:
+
+```text
+http://localhost:8001/docs
+```
+
+## Docker
+
+Requisito: tener Docker instalado.
+
+Construir la imagen desde el directorio `municipio-service`:
+
+```bash
+docker build -t municipio-service .
+```
+
+Ejecutar el contenedor:
+
+```bash
+docker run --rm -p 8001:8001 municipio-service
+```
+
+Comprobar:
+
+```bash
+curl http://localhost:8001/granada
+```
+
+La documentación interactiva queda disponible en:
 
 ```text
 http://localhost:8001/docs

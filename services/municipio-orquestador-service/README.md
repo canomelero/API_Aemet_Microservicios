@@ -159,6 +159,7 @@ el `503` que produce el servicio remoto.
 ```text
 municipio-orquestador-service/
 ├── pom.xml
+├── Dockerfile
 ├── .gitignore
 ├── README.md
 └── src/main/
@@ -247,6 +248,37 @@ Comprobación:
 curl http://localhost:8005/granada/geo/meteo
 curl http://localhost:8005/granada/meteo/demo
 curl http://localhost:8005/granada/geo/geo
+```
+
+## Docker
+
+Requisito: tener Docker instalado.
+
+Construir la imagen desde el directorio `municipio-orquestador-service`:
+
+```bash
+docker build -t municipio-orquestador-service .
+```
+
+Ejecutar el contenedor:
+
+```bash
+docker run --rm -p 8005:8005 municipio-orquestador-service
+```
+
+Comprobar:
+
+```bash
+curl http://localhost:8005/granada/geo/meteo
+```
+
+Por defecto, las URLs de `application.yml` apuntan a `localhost`. En un
+contenedor aislado, `localhost` es el propio contenedor, por lo que las llamadas
+a los servicios `geo`, `meteo` y `demo` fallarán salvo que sean accesibles desde
+él. En Linux puede compartirse la red del host:
+
+```bash
+docker run --rm --network host municipio-orquestador-service
 ```
 
 ## Tests
